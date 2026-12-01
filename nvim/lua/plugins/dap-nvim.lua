@@ -1,3 +1,7 @@
+local function dap()
+	return require("dap")
+end
+
 return {
 	{
 		"mfussenegger/nvim-dap",
@@ -5,14 +9,26 @@ return {
 			"leoluz/nvim-dap-go",
 			"rcarriga/nvim-dap-ui",
 			"nvim-neotest/nvim-nio",
-			"jbyuki/one-small-step-for-vimkind",
 			"williamboman/mason.nvim",
-			"mxsdev/nvim-dap-vscode-js",
 			"nvim-telescope/telescope-dap.nvim",
+		},
+		keys = {
+			{ "<leader>b", function() dap().toggle_breakpoint() end, desc = "set breakpoint or toggle breakpoint" },
+			{ "<leader>db", function() dap().run_to_cursor() end, desc = "run to cursor" },
+			{ "<leader>ds", function() dap().step_over() end, desc = "step over" },
+			{ "<leader>di", function() dap().step_into() end, desc = "step into" },
+			{ "<leader>do", function() dap().step_out() end, desc = "step out" },
+			{ "<leader>dr", function() dap().repl.open() end, desc = "Open Debug Console (REPL)" },
+			{ "<leader>dl", function() dap().run_last() end, desc = "Run Last Debug Session" },
+			{ "<leader>du", function() require("dapui").toggle() end, desc = "Toggle Debug UI" },
+			{ "<leader>dc", function() dap().continue() end, desc = "continue" },
+			{ "<leader>df", function() require("telescope").extensions.dap.frames() end, desc = "Show Debug Frames" },
+			{ "<leader>dv", function() require("telescope").extensions.dap.variables() end, desc = "Show Debug Variables" },
 		},
 		config = function()
 			local dap = require("dap")
 			local dapui = require("dapui")
+			local mason_packages = vim.fn.stdpath("data") .. "/mason/packages"
 
 			dapui.setup()
 
@@ -22,7 +38,7 @@ return {
 
 			dap.adapters.python = {
 				type = "executable",
-				command = vim.fn.stdpath("data") .. "/mason/packages/debugpy/venv/bin/python",
+				command = mason_packages .. "/debugpy/venv/bin/python",
 				args = { "-m", "debugpy.adapter" },
 			}
 
@@ -41,24 +57,28 @@ return {
 				},
 			}
 
-			dap.adapters.node2 = {
-				type = "executable",
-				command = "node",
-				args = {
-					vim.fn.stdpath("data") .. "/mason/packages/js-debug-adapter/js-debug/src/dapDebugServer.js",
-					"8143",
+			-- js-debug's dapDebugServer.js is a TCP server, so this is a "server" adapter
+			dap.adapters["pwa-node"] = {
+				type = "server",
+				host = "localhost",
+				port = "${port}",
+				executable = {
+					command = "node",
+					args = {
+						mason_packages .. "/js-debug-adapter/js-debug/src/dapDebugServer.js",
+						"${port}",
+					},
 				},
 			}
 
 			dap.configurations.javascript = {
 				{
-					type = "node2",
+					type = "pwa-node",
 					request = "launch",
 					name = "Launch file",
 					program = "${file}",
-					cwd = vim.fn.getcwd(),
+					cwd = "${workspaceFolder}",
 					sourceMaps = true,
-					protocol = "inspector",
 					console = "integratedTerminal",
 				},
 			}
@@ -81,37 +101,7 @@ return {
 				},
 			}
 
-			-- local elixir_ls_debugger = vim.fn.exepath("elixir_ls_debugger")
-			-- if elixir_ls_debugger ~= " " then
-			-- 	dap.adapters.mix_task = { type = "executable", command = elixir_ls_debugger }
-			-- 	dap.configuration.elixir = {
-			-- 		type = "mix_task",
-			-- 		name = "my server",
-			-- 		task = "m.server",
-			-- 		request = "launch",
-			-- 		projectDir = "{workspaceFolder}",
-			-- 		exitAfterTaskReturns = false,
-			-- 		debugAutoInterpretAllModules = false,
-			-- 	}
-			-- end
-
-			vim.keymap.set("n", "<Leader>b", dap.toggle_breakpoint, { desc = "set breakpoint or toggle breakpoint" })
-			vim.keymap.set("n", "<Leader>db", dap.run_to_cursor, { desc = "run to cursor" })
-			vim.keymap.set("n", "<leader>ds", dap.step_over, { desc = "step over" })
-			vim.keymap.set("n", "<leader>di", dap.step_into, { desc = "step into" })
-			vim.keymap.set("n", "<leader>do", dap.step_into, { desc = "step out" })
-			vim.keymap.set("n", "<Leader>dr", dap.repl.open, { desc = "Open Debug Console (REPL)" })
-			vim.keymap.set("n", "<Leader>dl", dap.run_last, { desc = "Run Last Debug Session" })
-			vim.keymap.set("n", "<Leader>du", dapui.toggle, { desc = "Toggle Debug UI" })
-			vim.keymap.set("n", "<Leader>dc", dap.continue, { desc = "continue " })
-
 			require("telescope").load_extension("dap")
-			vim.keymap.set("n", "<Leader>df", function()
-				require("telescope").extensions.dap.frames()
-			end, { desc = "Show Debug Frames" })
-			vim.keymap.set("n", "<Leader>dv", function()
-				require("telescope").extensions.dap.variables()
-			end, { desc = "Show Debug Variables" })
 		end,
 	},
 }

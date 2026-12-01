@@ -1,9 +1,6 @@
 return {
-    'nvim-lualine/lualine.nvim',
-    config = function()
-        require("lualine").setup({
-            theme = "dracula"
-        })
-    end
+    "nvim-lualine/lualine.nvim",
+    event = "VeryLazy",
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+    opts = {}, -- theme "auto" follows catppuccin
 }
-

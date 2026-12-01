@@ -1,34 +1,57 @@
-vim.cmd("set ignorecase")
-vim.cmd("set smartcase")
-vim.cmd("set autoindent")
-vim.cmd("set smartindent")
-vim.cmd("set foldmethod=indent")
-vim.cmd("set foldlevel=88")
-vim.cmd("set textwidth=79")
-vim.cmd("set showmatch")
-vim.cmd("set number")
-vim.cmd("set relativenumber")
-vim.cmd("set tabstop=4")
-vim.cmd("set shiftwidth=4")
-vim.cmd("set expandtab")
-vim.cmd("set wrap")
 vim.g.mapleader = " "
+vim.g.maplocalleader = " "
 
-vim.api.nvim_set_keymap("n", "<leader>w", "<cmd>w<cr>", { noremap = true, desc = "Save" })
-vim.api.nvim_set_keymap("n", "<leader>q", "<cmd>q<cr>", { noremap = true, desc = "Quit" })
-vim.api.nvim_set_keymap("n", "<leader>x", "<cmd>x<cr>", { noremap = true, desc = "Save & Quit" })
+-- Options
+local opt = vim.opt
+opt.ignorecase = true
+opt.smartcase = true
+opt.foldmethod = "indent"
+opt.foldlevel = 88
+opt.showmatch = true
+opt.number = true
+opt.relativenumber = true
+opt.tabstop = 4
+opt.shiftwidth = 4
+opt.expandtab = true
+opt.wrap = true
+opt.undofile = true -- keep undo history after closing a file
+opt.signcolumn = "yes" -- stop text shifting when diagnostics appear
+opt.scrolloff = 8
+opt.splitright = true
+opt.splitbelow = true
+opt.updatetime = 250
+opt.timeout = true
+opt.timeoutlen = 300
+-- Deferred because detecting the clipboard provider slows startup
+vim.schedule(function()
+    opt.clipboard = "unnamedplus"
+end)
 
--- Map Ctrl-h to switch to the left window
-vim.api.nvim_set_keymap("n", "<leader>h", "<C-w>h", { noremap = true, silent = true, desc = "move in right window" })
-vim.api.nvim_set_keymap("n", "<leader>l", "<C-w>l", { noremap = true, silent = true, desc = "move to left window" })
-vim.api.nvim_set_keymap("n", "<leader>j", "<C-w>j", { noremap = true, silent = true, desc = "move to down window" })
-vim.api.nvim_set_keymap("n", "<leader>k", "<C-w>k", { noremap = true, silent = true, desc = "move to upper window" })
-vim.keymap.set("n", "<leader>nd", "<cmd>NoiceDismiss<CR>", { desc = "dismiss noice messages" })
+-- Show diagnostic messages inline (Neovim 0.11 turned this off by default)
+vim.diagnostic.config({
+    virtual_text = true,
+    severity_sort = true,
+})
 
-vim.api.nvim_set_keymap("i", "jk", "<ESC>", { noremap = true, desc = "escape" })
+-- Keymaps
+local map = vim.keymap.set
+map("n", "<leader>w", "<cmd>w<cr>", { desc = "Save" })
+map("n", "<leader>q", "<cmd>q<cr>", { desc = "Quit" })
+map("n", "<leader>x", "<cmd>x<cr>", { desc = "Save & Quit" })
 
+-- Move between windows
+map("n", "<leader>h", "<C-w>h", { silent = true, desc = "move to left window" })
+map("n", "<leader>l", "<C-w>l", { silent = true, desc = "move to right window" })
+map("n", "<leader>j", "<C-w>j", { silent = true, desc = "move to lower window" })
+map("n", "<leader>k", "<C-w>k", { silent = true, desc = "move to upper window" })
+
+map("i", "jk", "<Esc>", { desc = "escape" })
+-- <C-\> toggles the terminal, so <C-\><C-n> no longer leaves terminal mode
+map("t", "<Esc><Esc>", [[<C-\><C-n>]], { desc = "exit terminal mode" })
+
+-- Plugins
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
     vim.fn.system({
         "git",
         "clone",
@@ -38,7 +61,8 @@ if not vim.loop.fs_stat(lazypath) then
         lazypath,
     })
 end
-
 vim.opt.rtp:prepend(lazypath)
 
-require("lazy").setup("plugins")
+require("lazy").setup("plugins", {
+    rocks = { enabled = false }, -- no plugin here needs luarocks
+})

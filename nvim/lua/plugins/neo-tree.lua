@@ -1,18 +1,18 @@
 return {
 	"nvim-neo-tree/neo-tree.nvim",
 	branch = "v3.x",
+	lazy = false, -- neo-tree lazy-loads itself, and must be ready to replace netrw for `nvim .`
 	dependencies = {
-		"nvim-tree/nvim-web-devicons", -- not strictly required, but recommended
+		"nvim-lua/plenary.nvim",
+		"nvim-tree/nvim-web-devicons",
 		"MunifTanjim/nui.nvim",
 	},
-	config = function()
-		-- vim.keymap.set("n", "<C-n>", ":Neotree toggle<CR>", {})
-		vim.keymap.set("n", "<leader>e", ":Neotree toggle<CR>", { desc = "toggle file explorer" })
-		local setting = require("neo-tree")
-		setting.setup({
-			window = {
-				width = 30,
-			},
-		})
-	end,
+	keys = {
+		{ "<leader>e", "<cmd>Neotree toggle<cr>", desc = "toggle file explorer" },
+	},
+	opts = {
+		window = {
+			width = 30,
+		},
+	},
 }
