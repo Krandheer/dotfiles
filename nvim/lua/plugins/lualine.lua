@@ -1,6 +1,6 @@
 return {
 	"nvim-lualine/lualine.nvim",
-	event = "VeryLazy",
+	event = false,
 	dependencies = { "nvim-tree/nvim-web-devicons" },
 	opts = {}, -- theme "auto" follows catppuccin
 }
