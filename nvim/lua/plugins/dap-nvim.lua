@@ -13,17 +13,83 @@ return {
 			"nvim-telescope/telescope-dap.nvim",
 		},
 		keys = {
-			{ "<leader>b", function() dap().toggle_breakpoint() end, desc = "set breakpoint or toggle breakpoint" },
-			{ "<leader>db", function() dap().run_to_cursor() end, desc = "run to cursor" },
-			{ "<leader>ds", function() dap().step_over() end, desc = "step over" },
-			{ "<leader>di", function() dap().step_into() end, desc = "step into" },
-			{ "<leader>do", function() dap().step_out() end, desc = "step out" },
-			{ "<leader>dr", function() dap().repl.open() end, desc = "Open Debug Console (REPL)" },
-			{ "<leader>dl", function() dap().run_last() end, desc = "Run Last Debug Session" },
-			{ "<leader>du", function() require("dapui").toggle() end, desc = "Toggle Debug UI" },
-			{ "<leader>dc", function() dap().continue() end, desc = "continue" },
-			{ "<leader>df", function() require("telescope").extensions.dap.frames() end, desc = "Show Debug Frames" },
-			{ "<leader>dv", function() require("telescope").extensions.dap.variables() end, desc = "Show Debug Variables" },
+			{
+				"<leader>b",
+				function()
+					dap().toggle_breakpoint()
+				end,
+				desc = "set breakpoint or toggle breakpoint",
+			},
+			{
+				"<leader>db",
+				function()
+					dap().run_to_cursor()
+				end,
+				desc = "run to cursor",
+			},
+			{
+				"<leader>ds",
+				function()
+					dap().step_over()
+				end,
+				desc = "step over",
+			},
+			{
+				"<leader>di",
+				function()
+					dap().step_into()
+				end,
+				desc = "step into",
+			},
+			{
+				"<leader>do",
+				function()
+					dap().step_out()
+				end,
+				desc = "step out",
+			},
+			{
+				"<leader>dr",
+				function()
+					dap().repl.open()
+				end,
+				desc = "Open Debug Console (REPL)",
+			},
+			{
+				"<leader>dl",
+				function()
+					dap().run_last()
+				end,
+				desc = "Run Last Debug Session",
+			},
+			{
+				"<leader>du",
+				function()
+					require("dapui").toggle()
+				end,
+				desc = "Toggle Debug UI",
+			},
+			{
+				"<leader>dc",
+				function()
+					dap().continue()
+				end,
+				desc = "continue",
+			},
+			{
+				"<leader>df",
+				function()
+					require("telescope").extensions.dap.frames()
+				end,
+				desc = "Show Debug Frames",
+			},
+			{
+				"<leader>dv",
+				function()
+					require("telescope").extensions.dap.variables()
+				end,
+				desc = "Show Debug Variables",
+			},
 		},
 		config = function()
 			local dap = require("dap")
