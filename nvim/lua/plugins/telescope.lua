@@ -8,9 +8,27 @@ return {
 			"nvim-telescope/telescope-ui-select.nvim",
 		},
 		keys = {
-			{ "<leader>ff", function() require("telescope.builtin").find_files() end, desc = "find files" },
-			{ "<leader>fg", function() require("telescope.builtin").live_grep() end, desc = "live grep using ripgrep" },
-			{ "<leader>fb", function() require("telescope.builtin").buffers() end, desc = "find buffer" },
+			{
+				"<leader>ff",
+				function()
+					require("telescope.builtin").find_files()
+				end,
+				desc = "find files",
+			},
+			{
+				"<leader>fg",
+				function()
+					require("telescope.builtin").live_grep()
+				end,
+				desc = "live grep using ripgrep",
+			},
+			{
+				"<leader>fb",
+				function()
+					require("telescope.builtin").buffers()
+				end,
+				desc = "find buffer",
+			},
 		},
 		init = function()
 			-- Load telescope the first time something asks for a picker (e.g. code

@@ -1,10 +1,34 @@
 -- Parsers installed up front. Anything else is installed the first time you
 -- open that filetype (like the old `auto_install = true`).
 local preinstall = {
-	"astro", "bash", "c", "csv", "dart", "diff", "git_rebase", "gitcommit",
-	"gitignore", "go", "groovy", "ini", "javascript", "json", "kotlin", "lua",
-	"markdown", "markdown_inline", "python", "rust", "ssh_config", "toml",
-	"tsx", "typescript", "vim", "vimdoc", "xml", "yaml",
+	"astro",
+	"bash",
+	"c",
+	"csv",
+	"dart",
+	"diff",
+	"git_rebase",
+	"gitcommit",
+	"gitignore",
+	"go",
+	"groovy",
+	"ini",
+	"javascript",
+	"json",
+	"kotlin",
+	"lua",
+	"markdown",
+	"markdown_inline",
+	"python",
+	"rust",
+	"ssh_config",
+	"toml",
+	"tsx",
+	"typescript",
+	"vim",
+	"vimdoc",
+	"xml",
+	"yaml",
 }
 
 return {
